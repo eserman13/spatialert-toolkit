@@ -201,7 +201,7 @@ dialog .btns{justify-content:flex-end;margin-top:18px}
     <p class="sub">Step-by-step walkthroughs for each tool. They follow the sample data below, so you can work along.</p>
     <div class="tabs" id="vidTabs" role="tablist"></div>
     <figure class="player">
-      <video id="vid" controls preload="none" playsinline></video>
+      <video id="vid" controls preload="metadata" playsinline></video>
       <figcaption id="vidCap"></figcaption>
     </figure>
   </section>
@@ -267,11 +267,11 @@ var EMBEDDED={"images/spatialert-1.png": "data:image/webp;base64,UklGRiilAABXRUJ
 /* ---- Video tutorials ----
    Files go in the videos/ folder of the repo, with exactly these names (capital letters matter on GitHub). */
 var VIDEOS=[
-  {name:"RecordMatcher",len:"25 min",file:"videos/RecordMatcher_tutorial.mp4",poster:"images/video-recordmatcher.jpg",
+  {name:"RecordMatcher",len:"25 min",file:"videos/RecordMatcher_tutorial.mp4",
    title:"Matching school data with RecordMatcher",text:"Match school vaccination data to school directory files and merge them."},
-  {name:"PlaceFinder",len:"13 min",file:"videos/PlaceFinder_tutorial.mp4",poster:"images/video-placefinder.jpg",
+  {name:"PlaceFinder",len:"13 min",file:"videos/PlaceFinder_tutorial.mp4",
    title:"Adding coordinates with PlaceFinder",text:"Turn addresses into latitude and longitude and fix the ones that fail."},
-  {name:"spatiAlert",len:"23 min",file:"videos/spatialert_tutorial.mp4",poster:"images/video-spatialert.jpg",
+  {name:"spatiAlert",len:"23 min",file:"videos/spatialert_tutorial.mp4",
    title:"Finding hotspots with spatiAlert",text:"Walk through the app using real data prepared with RecordMatcher and PlaceFinder, built to help replicate the NEJM \u201cClusters of Concern\u201d analysis."}
 ];
 (function(){
@@ -279,7 +279,7 @@ var VIDEOS=[
   if(!tabs||!v)return;
   function show(i){
     var d=VIDEOS[i];
-    v.pause(); v.poster=d.poster; v.src=d.file; v.load();
+    v.pause(); v.src=d.file; v.load();
     cap.innerHTML='';
     var b=document.createElement('b');b.textContent=d.title+' ('+d.len+')';cap.appendChild(b);
     cap.appendChild(document.createTextNode(d.text+' '));
