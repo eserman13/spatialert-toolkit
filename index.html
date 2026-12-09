@@ -139,6 +139,8 @@ dialog .btns{justify-content:flex-end;margin-top:18px}
       <div class="btns">
         <a class="btn" href="tools/RecordMatcher.html" download>Download</a>
         <a class="btn ghost" href="tools/RecordMatcher.html" data-online>Open online</a>
+        <a class="btn ghost" href="#videos" data-vid="0">Video tutorial</a>
+        <a class="btn ghost" href="#sample">Sample data</a>
       </div>
     </article>
 
@@ -155,6 +157,8 @@ dialog .btns{justify-content:flex-end;margin-top:18px}
       <div class="btns">
         <a class="btn" href="tools/PlaceFinder.html" download>Download</a>
         <a class="btn ghost" href="tools/PlaceFinder.html" data-online data-geocoder>Open online</a>
+        <a class="btn ghost" href="#videos" data-vid="1">Video tutorial</a>
+        <a class="btn ghost" href="#sample">Sample data</a>
       </div>
     </article>
 
@@ -172,6 +176,8 @@ dialog .btns{justify-content:flex-end;margin-top:18px}
       <div class="btns">
         <a class="btn" href="https://github.com/eserman13/spatiAlert/archive/HEAD.zip">Download app (.zip)</a>
         <a class="btn ghost" href="#screens">See screenshots</a>
+        <a class="btn ghost" href="#videos" data-vid="2">Video tutorial</a>
+        <a class="btn ghost" href="#sample">Sample data</a>
       </div>
       <p class="fine">See the <a href="https://github.com/eserman13/spatiAlert/blob/main/spatiAlert_Getting_Started.pdf">Getting Started Guide</a> for more information.</p>
     </article>
@@ -214,22 +220,31 @@ dialog .btns{justify-content:flex-end;margin-top:18px}
         <h3>RecordMatcher</h3>
         <p class="desc">Match the immunization file to the public and private school directories using school name.</p>
         <ul>
-          <li><a href="sample-data/Pennsylvania_Adams_County_kindergarten_2025-26_immunization.xlsx" download>Immunization rates</a> <span class="muted">(18 schools)</span></li>
-          <li><a href="sample-data/Pennsylvania_Adams_County_kindergarten_2025-26_public.xlsx" download>Public school directory</a> <span class="muted">(27 schools)</span></li>
-          <li><a href="sample-data/Pennsylvania_Adams_County_kindergarten_2025-26_private.xlsx" download>Private school directory</a> <span class="muted">(22 schools)</span></li>
+          <li><a href="sample-data/Pennsylvania_Adams_County_kindergarten_2025-26_immunization.xlsx" download>Immunization rates</a></li>
+          <li><a href="sample-data/Pennsylvania_Adams_County_kindergarten_2025-26_public.xlsx" download>Public school directory</a></li>
+          <li><a href="sample-data/Pennsylvania_Adams_County_kindergarten_2025-26_private.xlsx" download>Private school directory</a></li>
         </ul>
         <div class="spacer"></div>
         <p class="fine" style="margin-top:0">Source: Pennsylvania Department of Health and Department of Education.</p>
       </article>
-      <article class="card soon">
-        <h3>PlaceFinder <span class="soon-tag">Coming soon</span></h3>
-        <p class="desc">A sample file of school addresses to turn into coordinates.</p>
+      <article class="card">
+        <h3>PlaceFinder</h3>
+        <p class="desc">Add coordinates to a file of school addresses.</p>
+        <ul>
+          <li><a href="sample-data/matched_clean.xlsx" download>matched_clean.xlsx</a></li>
+        </ul>
+        <p class="fine" style="margin-top:0">This is the file created in the RecordMatcher tutorial.</p>
       </article>
-      <article class="card soon">
-        <h3>spatiAlert <span class="soon-tag">Coming soon</span></h3>
-        <p class="desc">A sample dataset ready to upload and map.</p>
+      <article class="card">
+        <h3>spatiAlert</h3>
+        <p class="desc">A geocoded school file and Pennsylvania school district boundaries, ready to upload and map.</p>
+        <ul>
+          <li><a href="sample-data/geocoded.xlsx" download>geocoded.xlsx</a></li>
+          <li><a href="sample-data/Pennsylvania_School_Districts.zip" download>Pennsylvania school district shapefile (.zip)</a></li>
+        </ul>
+        <p class="fine" style="margin-top:0">geocoded.xlsx is the file created in the PlaceFinder tutorial.</p>
       </article>
-    </div>
+      </div>
   </section>
 
   <section id="contact" class="contact">
@@ -267,11 +282,11 @@ var EMBEDDED={"images/spatialert-1.png": "data:image/webp;base64,UklGRiilAABXRUJ
 /* ---- Video tutorials ----
    Files go in the videos/ folder of the repo, with exactly these names (capital letters matter on GitHub). */
 var VIDEOS=[
-  {name:"RecordMatcher",len:"25 min",file:"videos/RecordMatcher_tutorial.mp4",
+  {name:"RecordMatcher",len:"25 min",file:"videos/RecordMatcher_tutorial.mp4",poster:"images/video-recordmatcher.jpg",
    title:"Matching school data with RecordMatcher",text:"Match school vaccination data to school directory files and merge them."},
-  {name:"PlaceFinder",len:"13 min",file:"videos/PlaceFinder_tutorial.mp4",
+  {name:"PlaceFinder",len:"13 min",file:"videos/PlaceFinder_tutorial.mp4",poster:"images/video-placefinder.jpg",
    title:"Adding coordinates with PlaceFinder",text:"Turn addresses into latitude and longitude and fix the ones that fail."},
-  {name:"spatiAlert",len:"23 min",file:"videos/spatialert_tutorial.mp4",
+  {name:"spatiAlert",len:"23 min",file:"videos/spatialert_tutorial.mp4",poster:"images/video-spatialert.jpg",
    title:"Finding hotspots with spatiAlert",text:"Walk through the app using real data prepared with RecordMatcher and PlaceFinder, built to help replicate the NEJM \u201cClusters of Concern\u201d analysis."}
 ];
 (function(){
@@ -279,7 +294,7 @@ var VIDEOS=[
   if(!tabs||!v)return;
   function show(i){
     var d=VIDEOS[i];
-    v.pause(); v.src=d.file; v.load();
+    v.pause(); v.poster=d.poster; v.src=d.file; v.load();
     cap.innerHTML='';
     var b=document.createElement('b');b.textContent=d.title+' ('+d.len+')';cap.appendChild(b);
     cap.appendChild(document.createTextNode(d.text+' '));
@@ -291,6 +306,9 @@ var VIDEOS=[
     t.onclick=function(){show(i);};tabs.appendChild(t);
   });
   show(0);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-vid]'),function(a){
+    a.addEventListener('click',function(){show(+a.getAttribute('data-vid'));});
+  });
 })();
 /* ---- Screenshot carousel ----
    To add screenshots for RecordMatcher or PlaceFinder, drop the images in images/
