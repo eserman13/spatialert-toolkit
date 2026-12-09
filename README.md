@@ -49,6 +49,8 @@ tools/
   RecordMatcher.html        Single-file tool; download it and open in a browser
   PlaceFinder.html          Single-file tool; download it and open in a browser
 images/                     Screenshots shown on the web page
+videos/                     Tutorial videos (MP4)
+sample-data/                Sample files for trying the tools
 LICENSE                     MIT license
 README.md                   This file
 ```
@@ -57,7 +59,9 @@ To use a tool offline, download its HTML file from the `tools/` folder (or use t
 
 ## Tutorials and sample data
 
-Video tutorials and sample files are planned. They will be linked from the web page when ready.
+**Video tutorials** for RecordMatcher, PlaceFinder, and spatiAlert are on the web page and in the `videos/` folder.
+
+**Sample data** for Adams County, Pennsylvania (kindergarten immunization rates and public and private school directories) is in the `sample-data/` folder, so you can try the tools before using your own data.
 
 ## Citation
 
