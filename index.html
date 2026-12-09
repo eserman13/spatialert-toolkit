@@ -57,6 +57,10 @@ h2{font-size:21px;font-weight:650;letter-spacing:-.015em;margin:0 0 8px}
 .main-app .btn:hover{background:#A44400}
 .main-app .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--rule)}
 .main-app .btn.ghost:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.quick{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font:600 13.5px var(--sans)}
+.quick a{color:var(--regalia);text-decoration:none}
+.quick a:hover{text-decoration:underline}
+.main-app .quick a{color:var(--orange-dark)}
 .fine{font-size:12.5px;color:var(--ink-3);margin:10px 0 0}
 
 .note{margin-top:26px;border-left:3px solid var(--amber);background:var(--amber-soft);padding:13px 16px;border-radius:0 4px 4px 0;font-size:14px;color:#5c4308}
@@ -139,9 +143,8 @@ dialog .btns{justify-content:flex-end;margin-top:18px}
       <div class="btns">
         <a class="btn" href="tools/RecordMatcher.html" download>Download</a>
         <a class="btn ghost" href="tools/RecordMatcher.html" data-online>Open online</a>
-        <a class="btn ghost" href="#videos" data-vid="0">Video tutorial</a>
-        <a class="btn ghost" href="#sample">Sample data</a>
       </div>
+      <div class="quick"><a href="#videos" data-vid="0">Video tutorial</a><a href="#sample">Sample data</a></div>
     </article>
 
     <article class="card">
@@ -157,9 +160,8 @@ dialog .btns{justify-content:flex-end;margin-top:18px}
       <div class="btns">
         <a class="btn" href="tools/PlaceFinder.html" download>Download</a>
         <a class="btn ghost" href="tools/PlaceFinder.html" data-online data-geocoder>Open online</a>
-        <a class="btn ghost" href="#videos" data-vid="1">Video tutorial</a>
-        <a class="btn ghost" href="#sample">Sample data</a>
       </div>
+      <div class="quick"><a href="#videos" data-vid="1">Video tutorial</a><a href="#sample">Sample data</a></div>
     </article>
 
     <article class="card main-app">
@@ -175,10 +177,8 @@ dialog .btns{justify-content:flex-end;margin-top:18px}
       <div class="spacer"></div>
       <div class="btns">
         <a class="btn" href="https://github.com/eserman13/spatiAlert/archive/HEAD.zip">Download app (.zip)</a>
-        <a class="btn ghost" href="#screens">See screenshots</a>
-        <a class="btn ghost" href="#videos" data-vid="2">Video tutorial</a>
-        <a class="btn ghost" href="#sample">Sample data</a>
       </div>
+      <div class="quick"><a href="#screens">Screenshots</a><a href="#videos" data-vid="2">Video tutorial</a><a href="#sample">Sample data</a></div>
       <p class="fine">See the <a href="https://github.com/eserman13/spatiAlert/blob/main/spatiAlert_Getting_Started.pdf">Getting Started Guide</a> for more information.</p>
     </article>
 
@@ -242,7 +242,7 @@ dialog .btns{justify-content:flex-end;margin-top:18px}
           <li><a href="sample-data/geocoded.xlsx" download>geocoded.xlsx</a></li>
           <li><a href="sample-data/Pennsylvania_School_Districts.zip" download>Pennsylvania school district shapefile (.zip)</a></li>
         </ul>
-        <p class="fine" style="margin-top:0">geocoded.xlsx is the file created in the PlaceFinder tutorial.</p>
+        <p class="fine" style="margin-top:0">geocoded.xlsx is the file created in the PlaceFinder tutorial.<br>School district shapefile source: PennDOT GIS.</p>
       </article>
       </div>
   </section>
